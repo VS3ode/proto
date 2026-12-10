@@ -1,0 +1,63 @@
+:root {
+  --bg: #090d16;
+  --panel: #111827;
+  --border: #1f2937;
+  --accent: #0ea5e9;
+  --accent-hover: #0284c7;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+/* Header & Live Stats */
+header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { font-size: 20px; letter-spacing: 1px; color: var(--accent); }
+.badge { background: rgba(14, 165, 233, 0.15); color: var(--accent); border: 1px solid var(--accent); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+.stats-bar { display: flex; gap: 20px; font-size: 13px; color: var(--muted); }
+.stats-bar strong { color: var(--text); }
+
+/* Navigation Tabs */
+.tabs { display: flex; background: #0d1320; border-bottom: 1px solid var(--border); padding: 0 32px; gap: 8px; }
+.tab-btn { background: transparent; color: var(--muted); border: none; padding: 14px 20px; font-size: 14px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s; }
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Main Container & Cards */
+main { max-width: 1100px; margin: 28px auto; padding: 0 20px; }
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+.card h2 { font-size: 16px; margin-bottom: 6px; color: #fff; }
+.card p.sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+/* Controls & Inputs */
+.trustee-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; cursor: pointer; }
+.trustee-item:hover { border-color: var(--accent); }
+label.field-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; margin-top: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+input[type="text"], textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 6px; font-family: monospace; font-size: 13px; }
+input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--accent); }
+
+.btn { background: var(--accent); color: #fff; border: none; padding: 11px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 16px; font-size: 14px; transition: 0.2s; }
+.btn:hover { background: var(--accent-hover); }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); margin-top: 8px; }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Terminal Output & Progress Bars */
+.terminal { background: #05080f; border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-family: monospace; font-size: 12.5px; color: var(--success); margin-top: 16px; white-space: pre-wrap; max-height: 260px; overflow-y: auto; }
+.terminal.error { color: var(--danger); border-color: rgba(239, 68, 68, 0.4); }
+
+.meter-box { margin-top: 14px; background: var(--bg); padding: 12px; border-radius: 6px; border: 1px solid var(--border); }
+.meter-header { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+.bar-bg { height: 8px; background: #1f2937; border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--success); transition: width 0.4s ease; }
+
+.offline-banner { display: flex; justify-content: space-between; align-items: center; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); color: var(--warning); padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 14px; }

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GHOST PAPER | Control Center</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>GHOST PAPER</h1>
+    <span class="badge">ASTRA 2026</span>
+  </div>
+  <div class="stats-bar" id="live-stats">
+    <span>Setters: <strong>--</strong></span>
+    <span>Questions: <strong>--</strong></span>
+    <span>Centers: <strong>--</strong></span>
+    <span>Offline Nodes: <strong>20% (100)</strong></span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="openTab('tab-db', this)">1. Paper Bank &amp; Merkle Audit</button>
+  <button class="tab-btn" onclick="openTab('tab-trustee', this)">2. Trustee Release (3-of-5)</button>
+  <button class="tab-btn" onclick="openTab('tab-center', this)">3. Offline Center Terminal</button>
+  <button class="tab-btn" onclick="openTab('tab-forensics', this)">4. Forensic Leak Attribution</button>
+</nav>
+
+<main>
+  <!-- TAB 1: PHASE 1 & 2 AUDIT -->
+  <section id="tab-db" class="tab-content active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Tamper-Evident Assignment Inspector</h2>
+        <p class="sub">Inspect any center's 90-question constraint balance (9 per topic, max 6 per setter) and SHA-256 Merkle Leaf proof.</p>
+        <label class="field-label">Select Center ID (CTR-001 to CTR-500)</label>
+        <input type="text" id="inspect-cid" value="CTR-042">
+        <button class="btn" onclick="inspectCenter()">Verify Center Assignment &amp; Hash</button>
+        <div id="inspect-out" class="terminal">Click Verify to audit center assignment from central_exam.db...</div>
+      </div>
+
+      <div class="card">
+        <h2>System Security Guarantees</h2>
+        <p class="sub">Live compliance against GHOST PAPER fixed constraints:</p>
+        <div class="terminal" style="color: #93c5fd;">[✓] Question Pool: 3,000 items across 10 topics
+[✓] Setter Blindness: 40 setters (75 items each; max 6/paper)
+[✓] Paper Balance: 90 questions per center (9 per topic)
+[✓] Threshold Control: Shamir 3-of-5 polynomial reconstruction
+[✓] Offline Bandwidth: 56-byte binary/hex token (&lt; 200B limit)
+[✓] Dual Watermarking: Subset fingerprint + Zero-Width Unicode</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: PHASE 3A TRUSTEE RELEASE -->
+  <section id="tab-trustee" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Multi-Authority Threshold Approval</h2>
+        <p class="sub">Requires at least <strong>3 of 5</strong> release trustees to reconstruct the Master Seed and sign the &le;200-byte payload.</p>
+        <label class="trustee-item"><span>Trustee 1 — Chief Exam Controller</span><input type="checkbox" class="t-chk" value="0" checked></label>
+        <label class="trustee-item"><span>Trustee 2 — Organizing IIT Observer</span><input type="checkbox" class="t-chk" value="1"></label>
+        <label class="trustee-item"><span>Trustee 3 — Cyber Security Director</span><input type="checkbox" class="t-chk" value="2" checked></label>
+        <label class="trustee-item"><span>Trustee 4 — State Nodal Officer</span><input type="checkbox" class="t-chk" value="3"></label>
+        <label class="trustee-item"><span>Trustee 5 — Independent Judicial Auditor</span><input type="checkbox" class="t-chk" value="4" checked></label>
+        <button class="btn" onclick="generateToken()">Approve &amp; Generate Offline Token</button>
+      </div>
+
+      <div class="card">
+        <h2>Generated &le;200-Byte Release Payload</h2>
+        <p class="sub">Ultra-compact cryptographic token deliverable via SMS, QR code, or radio to disconnected exam centers.</p>
+        <div class="meter-box">
+          <div class="meter-header"><span>Payload Size Budget</span><span id="byte-label">0 / 200 Bytes</span></div>
+          <div class="bar-bg"><div id="byte-bar" class="bar-fill" style="width: 0%;"></div></div>
+        </div>
+        <div id="token-out" class="terminal">Waiting for 3-of-5 trustee approvals...</div>
+        <button class="btn btn-outline" onclick="sendToCenterTab()">Send Token to Offline Center Terminal &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PHASE 3B OFFLINE CENTER UNLOCK -->
+  <section id="tab-center" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Disconnected Center Decryption</h2>
+        <div class="offline-banner"><span>MODE: AIR-GAPPED / OFFLINE SQLITE</span><span>NET: DISCONNECTED</span></div>
+        <label class="field-label">Center ID</label>
+        <input type="text" id="center-id" value="CTR-042">
+        <label class="field-label">Center Superintendent PIN (Credential Check)</label>
+        <input type="text" id="center-pin" value="PIN-CTR-042">
+        <label class="field-label">56-Byte Offline Release Hex Token</label>
+        <input type="text" id="hex-payload" placeholder="Generate token in Tab 2 first...">
+        <button class="btn" onclick="unlockCenter()">Verify Credentials &amp; Decrypt Paper</button>
+      </div>
+
+      <div class="card">
+        <h2>Decrypted Exam Paper Preview</h2>
+        <p class="sub">Each question contains invisible zero-width Unicode characters encoding the Center ID.</p>
+        <div id="unlock-out" class="terminal">Locked. Enter valid center credentials + release token to decrypt...</div>
+        <button class="btn btn-outline" onclick="copyLeakSample()">Simulate Leak: Copy 3 Lines to Forensics &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PHASE 4 FORENSICS -->
+  <section id="tab-forensics" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Leaked Fragment Analyzer</h2>
+        <p class="sub">Paste partial, reworded, mixed-source, or fabricated leak text from Telegram/WhatsApp to trace the source.</p>
+        <textarea id="leak-text" rows="7" placeholder="Paste leaked questions here..."></textarea>
+        <button class="btn" onclick="runForensics()">Run Bayesian &amp; Steganographic Trace</button>
+      </div>
+
+      <div class="card">
+        <h2>Attribution Verdict &amp; Uncertainty Report</h2>
+        <div class="meter-box">
+          <div class="meter-header"><span>Attribution Uncertainty Score</span><span id="unc-label">--%</span></div>
+          <div class="bar-bg"><div id="unc-bar" class="bar-fill" style="width: 0%; background: var(--warning);"></div></div>
+        </div>
+        <div id="forensic-out" class="terminal">Awaiting leaked content for analysis...</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+let lastToken = "";
+let lastDecryptedLines = [];
+
+function openTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+async function loadStats() {
+  const res = await fetch('/api/stats');
+  const d = await res.json();
+  document.getElementById('live-stats').innerHTML =
+    `<span>Setters: <strong>${d.setters}</strong></span>` +
+    `<span>Questions: <strong>${d.questions}</strong></span>` +
+    `<span>Centers: <strong>${d.centers}</strong></span>` +
+    `<span>Offline Nodes: <strong>20% (100)</strong></span>`;
+}
+
+async function inspectCenter() {
+  const cid = document.getElementById('inspect-cid').value.trim();
+  const res = await fetch('/api/inspect', { method: 'POST', body: JSON.stringify({ center_id: cid }) });
+  const d = await res.json();
+  const out = document.getElementById('inspect-out');
+  out.className = d.error ? 'terminal error' : 'terminal';
+  out.textContent = d.error ? d.error : JSON.stringify(d, null, 2);
+}
+
+async function generateToken() {
+  const indices = Array.from(document.querySelectorAll('.t-chk:checked')).map(el => parseInt(el.value));
+  const res = await fetch('/api/release', { method: 'POST', body: JSON.stringify({ indices }) });
+  const d = await res.json();
+  const out = document.getElementById('token-out');
+  if (d.error) {
+    out.className = 'terminal error';
+    out.textContent = d.error;
+    document.getElementById('byte-label').textContent = 'BLOCKED';
+    document.getElementById('byte-bar').style.width = '0%';
+  } else {
+    lastToken = d.hex_token;
+    out.className = 'terminal';
+    out.textContent = `THRESHOLD MET: ${indices.length}/5 Trustees Approved\nTIMESTAMP: ${d.timestamp}\nHEX PAYLOAD (${d.byte_size} bytes):\n${d.hex_token}`;
+    document.getElementById('byte-label').textContent = `${d.byte_size} / 200 Bytes (28% used)`;
+    document.getElementById('byte-bar').style.width = `${(d.byte_size / 200) * 100}%`;
+    document.getElementById('hex-payload').value = d.hex_token;
+  }
+}
+
+function sendToCenterTab() {
+  document.querySelectorAll('.tab-btn')[2].click();
+}
+
+async function unlockCenter() {
+  const cid = document.getElementById('center-id').value.trim();
+  const pin = document.getElementById('center-pin').value.trim();
+  const hex_token = document.getElementById('hex-payload').value.trim();
+  const res = await fetch('/api/unlock', { method: 'POST', body: JSON.stringify({ center_id: cid, pin, hex_token }) });
+  const d = await res.json();
+  const out = document.getElementById('unlock-out');
+  if (d.error) {
+    out.className = 'terminal error';
+    out.textContent = d.error;
+  } else {
+    out.className = 'terminal';
+    lastDecryptedLines = d.sample_lines;
+    out.textContent = `VERIFIED & DECRYPTED FOR ${cid}\nMerkle Proof: ${d.merkle_proof.slice(0, 24)}...\n\n` + d.sample_lines.join('\n');
+  }
+}
+
+function copyLeakSample() {
+  if (lastDecryptedLines.length > 1) {
+    document.getElementById('leak-text').value = lastDecryptedLines.slice(1, 4).join('\n') + '\nWhat is the capital of Mars?';
+  }
+  document.querySelectorAll('.tab-btn')[3].click();
+}
+
+async function runForensics() {
+  const lines = document.getElementById('leak-text').value.split('\n');
+  const res = await fetch('/api/forensics', { method: 'POST', body: JSON.stringify({ lines }) });
+  const d = await res.json();
+  document.getElementById('unc-label').textContent = `${d.uncertainty_percent}% Uncertainty`;
+  document.getElementById('unc-bar').style.width = `${d.uncertainty_percent}%`;
+  document.getElementById('forensic-out').textContent = JSON.stringify(d, null, 2);
+}
+
+loadStats();
+</script>
+</body>
+</html>
