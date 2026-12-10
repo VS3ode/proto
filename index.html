@@ -205,12 +205,14 @@ function copyLeakSample() {
 }
 
 async function runForensics() {
-  const lines = document.getElementById('leak-text').value.split('\n');
+  const out = document.getElementById('forensic-out');
+  out.textContent = 'Running forensic trace...';
+  const lines = document.getElementById('leak-text').value.split(/\r?\n/);
   const res = await fetch('/api/forensics', { method: 'POST', body: JSON.stringify({ lines }) });
   const d = await res.json();
   document.getElementById('unc-label').textContent = `${d.uncertainty_percent}% Uncertainty`;
   document.getElementById('unc-bar').style.width = `${d.uncertainty_percent}%`;
-  document.getElementById('forensic-out').textContent = JSON.stringify(d, null, 2);
+  out.textContent = JSON.stringify(d, null, 2);
 }
 
 loadStats();
