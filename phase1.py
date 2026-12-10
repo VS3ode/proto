@@ -743,4 +743,101 @@ function submitQuestion() {
     topic_id: Number(q_tid.value),
     difficulty_label: q_lbl.value,
     difficulty_score: Number(q_score.value),
-    question_
+    question_text: q_text.value,
+    option_a: q_opt_a.value,
+    option_b: q_opt_b.value,
+    correct_answer: q_ans.value,
+    encrypted_payload: q_payload.value,
+    commit_bank: q_commit.checked
+  });
+}
+function addSetter() {
+  postAct("add_entity", {
+    entity_type: "setter",
+    setter_name: s_name.value,
+    public_key: s_pk.value
+  });
+}
+function addCenter() {
+  postAct("add_entity", {
+    entity_type: "center",
+    center_id: c_id.value,
+    center_name: c_name.value,
+    public_key: c_pk.value
+  });
+}
+function tamperById() {
+  postAct("tamper", { question_id: Number(tamper_qid.value || 1) });
+}
+function clearFilters() {
+  f_sid.value = ""; f_tid.value = ""; f_diff.value = ""; f_search.value = "";
+  refresh();
+}
+refresh();
+</script>
+</body>
+</html>
+"""
+
+
+class Phase1UIHandler(BaseHTTPRequestHandler):
+    def _send(self, code: int, ctype: str, body: bytes):
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path.startswith("/api/state"):
+            from urllib.parse import parse_qs, urlparse
+            q = parse_qs(urlparse(self.path).query)
+            state = get_ui_snapshot(
+                setter_filter=q.get("setter_id", [""])[0],
+                topic_filter=q.get("topic_id", [""])[0],
+                diff_filter=q.get("diff", [""])[0],
+                search=q.get("search", [""])[0],
+            )
+            self._send(200, "application/json", json.dumps(state).encode())
+        else:
+            self._send(200, "text/html; charset=utf-8", HTML_PAGE.encode())
+
+    def do_POST(self):
+        if self.path != "/api/action":
+            self._send(404, "application/json", b'{"error":"not found"}')
+            return
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            data = json.loads(self.rfile.read(size) or b"{}")
+            action = data.get("action")
+            if action == "add_question":
+                state = add_evaluator_question(data)
+            elif action == "add_entity":
+                state = add_setter_or_center(data)
+            elif action == "commit_bank":
+                state = commit_bank_now()
+            elif action == "tamper":
+                state = tamper_question_demo(int(data.get("question_id", 1)))
+            elif action == "reset_3000":
+                state = reset_fresh_3000()
+            else:
+                state = get_ui_snapshot()
+            self._send(200, "application/json", json.dumps(state).encode())
+        except Exception as exc:
+            self._send(400, "application/json", json.dumps({"error": str(exc)}).encode())
+
+    def log_message(self, format, *args):
+        return
+
+
+if __name__ == "__main__":
+    init_databases(seed_if_empty=True)
+    server = ReusableHTTPServer(("127.0.0.1", 8051), Phase1UIHandler)
+    t = threading.Thread(target=server.serve_forever, daemon=True)
+    t.start()
+    print("[Phase 1 UI] Running at http://127.0.0.1:8051 (press Ctrl+C to stop)")
+    try:
+        threading.Event().wait()
+    except KeyboardInterrupt:
+        server.shutdown()
+        print("\n[Phase 1 UI] Stopped.")
