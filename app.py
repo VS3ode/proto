@@ -809,5 +809,6 @@ class Handler(BaseHTTPRequestHandler):
             ))
 
 if __name__ == "__main__":
-    print("Running GHOST PAPER 7-Stage Control Center at http://127.0.0.1:8000")
-    HTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
+    port = int(os.environ.get("PORT", 8000))
+    print(f"Running GHOST PAPER 7-Stage Control Center on port {port}")
+    HTTPServer(("0.0.0.0", port), Handler).serve_forever()
